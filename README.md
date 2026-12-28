@@ -12,6 +12,8 @@ Reusable GitHub repository ruleset JSON templates for branch and tag protection.
 
 Pick the rulesets you need, copy the command, and replace `OWNER/REPO` with your repository. There is nothing to clone or download, but you need the [GitHub CLI](https://cli.github.com/) and admin access to the repository.
 
+The commands work in bash, zsh, fish, and PowerShell. In Command Prompt (cmd), join the two lines into one.
+
 ### Default branch
 
 Protects the default branch (e.g., `main`): changes must go through a pull request and be squash merged, and deletion and force pushes are blocked.
