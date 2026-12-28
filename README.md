@@ -8,29 +8,43 @@ Reusable GitHub repository ruleset JSON templates for branch and tag protection.
 
 ---
 
-## Included files ✅
+## Apply the rulesets ✨
 
-- `default-branch-protection.json` — Protects the default branch (e.g., `main`): changes must go through a pull request and be squash merged, and deletion and force pushes are blocked.
-- `release-branch-protection.json` — Applies the same rules to `release/*` branches, but allows every merge method.
-- `tag-protection.json` — Makes every tag immutable: tags can be created, but not moved or deleted.
+Pick the rulesets you need, copy the command, and replace `OWNER/REPO` with your repository. There is nothing to clone or download, but you need the [GitHub CLI](https://cli.github.com/) and admin access to the repository.
 
-The templates do not require status checks, signed commits, or approvals (except one for Copilot pull requests without a human collaborator), because those depend on the project. Add them in the GitHub UI after applying the templates.
+### Default branch
 
----
+Protects the default branch (e.g., `main`): changes must go through a pull request and be squash merged, and deletion and force pushes are blocked.
 
-## Quick start ✨
+```bash
+gh api repos/min0625/rulesets/contents/default-branch-protection.json -H "Accept: application/vnd.github.raw+json" | gh api repos/OWNER/REPO/rulesets --input -
+```
 
-You need admin access to the target repository. Apply each template you want in one of two ways:
+### Release branches
 
-**GitHub UI**: download the file, then import it from Repository Settings → Rules → Rulesets → New ruleset → Import a ruleset.
+Protects `release/*` branches with the same rules as the default branch, but allows every merge method.
 
-**[GitHub CLI](https://cli.github.com/)**: replace `OWNER/REPO` with your repository, and the file name with the template you want. There is nothing to clone or download.
+```bash
+gh api repos/min0625/rulesets/contents/release-branch-protection.json -H "Accept: application/vnd.github.raw+json" | gh api repos/OWNER/REPO/rulesets --input -
+```
+
+### Tags
+
+Makes every tag immutable: tags can be created, but not moved or deleted.
 
 ```bash
 gh api repos/min0625/rulesets/contents/tag-protection.json -H "Accept: application/vnd.github.raw+json" | gh api repos/OWNER/REPO/rulesets --input -
 ```
 
-Both ways create a new ruleset. To change it later, edit it in the GitHub UI. If the repository already has a ruleset with the same name, the command fails with `Name must be unique` and changes nothing.
+### After applying
+
+- If the repository already has a ruleset with the same name, the command fails with `Name must be unique` and changes nothing.
+- To change a ruleset later, edit it in the GitHub UI.
+- The rulesets do not require status checks, signed commits, or approvals (except one for Copilot pull requests without a human collaborator), because those depend on the project. Add them in the GitHub UI if you need them.
+
+### Without the GitHub CLI
+
+Download the JSON file ([default branch](default-branch-protection.json), [release branches](release-branch-protection.json), or [tags](tag-protection.json)), then import it from Repository Settings → Rules → Rulesets → New ruleset → Import a ruleset.
 
 ---
 
