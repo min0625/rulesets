@@ -23,9 +23,6 @@ The templates do not require status checks, signed commits, or approvals (except
 Either import a file in the GitHub UI (Repository Settings → Rules → Rulesets → New ruleset → Import a ruleset), or use the script. The script needs the [GitHub CLI](https://cli.github.com/), [`jq`](https://jqlang.org/), and admin access to the target repository.
 
 ```bash
-# Preview which rulesets would be created or updated
-scripts/apply.sh --dry-run owner/repo
-
 # Apply every template
 scripts/apply.sh owner/repo
 
@@ -33,7 +30,7 @@ scripts/apply.sh owner/repo
 scripts/apply.sh owner/repo tag-protection.json
 ```
 
-A ruleset with the same name and target in that repository is **overwritten**; other rulesets are left alone.
+A ruleset with the same name in that repository is **overwritten**; other rulesets are left alone.
 
 ---
 
