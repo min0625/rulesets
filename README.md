@@ -40,7 +40,7 @@ gh api repos/min0625/rulesets/contents/tag-protection.json -H "Accept: applicati
 
 - If the repository already has a ruleset with the same name, the command fails with `Name must be unique` and changes nothing.
 - To change a ruleset later, edit it in the GitHub UI.
-- The rulesets do not require status checks, signed commits, or approvals (except one for Copilot pull requests without a human collaborator), because those depend on the project. Add them in the GitHub UI if you need them.
+- The rulesets do not require status checks, signed commits, or approvals, because those depend on the project. Add them in the GitHub UI if you need them.
 
 ### Without the GitHub CLI
 
