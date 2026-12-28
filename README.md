@@ -17,7 +17,8 @@ Pick the rulesets you need, copy the command, and replace `OWNER/REPO` with your
 Protects the default branch (e.g., `main`): changes must go through a pull request and be squash merged, and deletion and force pushes are blocked.
 
 ```bash
-gh api repos/min0625/rulesets/contents/default-branch-protection.json -H "Accept: application/vnd.github.raw+json" | gh api repos/OWNER/REPO/rulesets --input -
+gh api repos/min0625/rulesets/contents/default-branch-protection.json -H "Accept: application/vnd.github.raw+json" |
+  gh api repos/OWNER/REPO/rulesets --input -
 ```
 
 ### Release branches
@@ -25,7 +26,8 @@ gh api repos/min0625/rulesets/contents/default-branch-protection.json -H "Accept
 Protects `release/*` branches with the same rules as the default branch, but allows every merge method.
 
 ```bash
-gh api repos/min0625/rulesets/contents/release-branch-protection.json -H "Accept: application/vnd.github.raw+json" | gh api repos/OWNER/REPO/rulesets --input -
+gh api repos/min0625/rulesets/contents/release-branch-protection.json -H "Accept: application/vnd.github.raw+json" |
+  gh api repos/OWNER/REPO/rulesets --input -
 ```
 
 ### Tags
@@ -33,7 +35,8 @@ gh api repos/min0625/rulesets/contents/release-branch-protection.json -H "Accept
 Makes every tag immutable: tags can be created, but not moved or deleted.
 
 ```bash
-gh api repos/min0625/rulesets/contents/tag-protection.json -H "Accept: application/vnd.github.raw+json" | gh api repos/OWNER/REPO/rulesets --input -
+gh api repos/min0625/rulesets/contents/tag-protection.json -H "Accept: application/vnd.github.raw+json" |
+  gh api repos/OWNER/REPO/rulesets --input -
 ```
 
 ### Optional: delete merged branches
@@ -47,6 +50,7 @@ gh repo edit OWNER/REPO --delete-branch-on-merge
 ### After applying
 
 - If the repository already has a ruleset with the same name, the command fails with `Name must be unique` and changes nothing.
+- If the command fails with `Not Found`, check that you replaced `OWNER/REPO` and have admin access to the repository.
 - To change a ruleset later, edit it in the GitHub UI.
 - The rulesets do not require status checks, signed commits, or approvals, because those depend on the project. Add them in the GitHub UI if you need them.
 
