@@ -10,11 +10,11 @@ Reusable GitHub repository ruleset JSON templates for branch and tag protection.
 
 ## Included files ✅
 
-- `default-branch-protection.json` — Protects the default branch (e.g., `main`): changes must go through a pull request, and deletion and force pushes are blocked.
-- `release-branch-protection.json` — Applies the same rules to `release/*` branches.
+- `default-branch-protection.json` — Protects the default branch (e.g., `main`): changes must go through a pull request and be squash merged, and deletion and force pushes are blocked.
+- `release-branch-protection.json` — Applies the same rules to `release/*` branches, but allows every merge method.
 - `tag-protection.json` — Makes every tag immutable: tags can be created, but not moved or deleted.
 
-The templates do not require approvals, status checks, or signed commits, because those depend on the project. Add them in the GitHub UI after applying the templates.
+The templates do not require status checks, signed commits, or approvals (except one for Copilot pull requests without a human collaborator), because those depend on the project. Add them in the GitHub UI after applying the templates.
 
 ---
 
@@ -51,6 +51,7 @@ scripts/export.sh
 
 - **Plans**: on GitHub Free, rulesets are only available in public repositories.
 - **No bypass**: `bypass_actors` is empty, so the rules also apply to admins. Release tools that push directly to the default branch are blocked unless you add them to the bypass list.
+- **Squash only**: the target repository must allow squash merging. If a project merges long-lived branches back into the default branch (e.g., Git Flow), also allow `merge` in its default branch ruleset.
 - **Moving tags**: tags such as `v1`, `latest`, or `nightly` cannot be moved. If a project needs them (common for GitHub Actions), exclude them in its tag ruleset, e.g., `refs/tags/v[0-9]`.
 - **Nested release branches**: `release/*` does not match `release/ios/1.0`. Use `refs/heads/release/**/*` to cover every level.
 
