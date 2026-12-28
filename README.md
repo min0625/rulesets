@@ -50,11 +50,7 @@ Download the JSON file ([default branch](default-branch-protection.json), [relea
 
 ## Updating the templates 🔄
 
-Edit the rulesets of this repository in the GitHub UI, then export them and commit the result. The script needs the GitHub CLI and [`jq`](https://jqlang.org/).
-
-```bash
-scripts/export.sh
-```
+Edit the rulesets of this repository in the GitHub UI, export the ones you changed, and replace the JSON files here with the exported ones.
 
 ---
 
