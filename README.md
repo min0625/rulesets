@@ -36,6 +36,14 @@ Makes every tag immutable: tags can be created, but not moved or deleted.
 gh api repos/min0625/rulesets/contents/tag-protection.json -H "Accept: application/vnd.github.raw+json" | gh api repos/OWNER/REPO/rulesets --input -
 ```
 
+### Optional: delete merged branches
+
+Deletes the source branch automatically when a pull request is merged. This is a repository setting rather than a ruleset, so it is not part of the JSON files. Branches merged earlier are not deleted.
+
+```bash
+gh repo edit OWNER/REPO --delete-branch-on-merge
+```
+
 ### After applying
 
 - If the repository already has a ruleset with the same name, the command fails with `Name must be unique` and changes nothing.
