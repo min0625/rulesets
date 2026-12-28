@@ -20,23 +20,23 @@ The templates do not require status checks, signed commits, or approvals (except
 
 ## Quick start ✨
 
-Either import a file in the GitHub UI (Repository Settings → Rules → Rulesets → New ruleset → Import a ruleset), or use the script. The script needs the [GitHub CLI](https://cli.github.com/), [`jq`](https://jqlang.org/), and admin access to the target repository.
+You need admin access to the target repository. Apply each template you want in one of two ways:
+
+**GitHub UI**: download the file, then import it from Repository Settings → Rules → Rulesets → New ruleset → Import a ruleset.
+
+**[GitHub CLI](https://cli.github.com/)**: replace `OWNER/REPO` with your repository, and the file name with the template you want. There is nothing to clone or download.
 
 ```bash
-# Apply every template
-scripts/apply.sh owner/repo
-
-# Apply only one template
-scripts/apply.sh owner/repo tag-protection.json
+gh api repos/min0625/rulesets/contents/tag-protection.json -H "Accept: application/vnd.github.raw+json" | gh api repos/OWNER/REPO/rulesets --input -
 ```
 
-A ruleset with the same name in that repository is **overwritten**; other rulesets are left alone.
+Both ways create a new ruleset. To change it later, edit it in the GitHub UI.
 
 ---
 
 ## Updating the templates 🔄
 
-Edit the rulesets of this repository in the GitHub UI, then export them and commit the result:
+Edit the rulesets of this repository in the GitHub UI, then export them and commit the result. The script needs the GitHub CLI and [`jq`](https://jqlang.org/).
 
 ```bash
 scripts/export.sh
