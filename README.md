@@ -10,17 +10,49 @@ Reusable GitHub repository ruleset JSON templates for branch and tag protection.
 
 ## Included files ✅
 
-- `default-branch-protection.json` — Recommended protection for the default branch (e.g., `main`), including required status checks, required reviewers, and merge restrictions.
-- `release-branch-protection.json` — Rules for long-lived or release branches (e.g., `release/*`).
-- `tag-protection.json` — Policies for protecting tags (e.g., signed or restricted tag creation).
+- `default-branch-protection.json` — Protects the default branch (e.g., `main`): changes must go through a pull request, and deletion and force pushes are blocked.
+- `release-branch-protection.json` — Applies the same rules to `release/*` branches.
+- `tag-protection.json` — Makes every tag immutable: tags can be created, but not moved or deleted.
+
+The templates do not require approvals, status checks, or signed commits, because those depend on the project. Add them in the GitHub UI after applying the templates.
 
 ---
 
 ## Quick start ✨
 
-1. Review and customize the JSON files to match your organization's policies.
-2. Test changes in a non-production repository.
-3. Apply the rules via the GitHub UI (Repository Settings → Code and automation → Rules) or automate deployment using the GitHub REST API.
+Either import a file in the GitHub UI (Repository Settings → Rules → Rulesets → New ruleset → Import a ruleset), or use the script. The script needs the [GitHub CLI](https://cli.github.com/), [`jq`](https://jqlang.org/), and admin access to the target repository.
+
+```bash
+# Preview which rulesets would be created or updated
+scripts/apply.sh --dry-run owner/repo
+
+# Apply every template
+scripts/apply.sh owner/repo
+
+# Apply only one template
+scripts/apply.sh owner/repo tag-protection.json
+```
+
+A ruleset with the same name and target in that repository is **overwritten**; other rulesets are left alone.
+
+---
+
+## Updating the templates 🔄
+
+Edit the rulesets of this repository in the GitHub UI, then export them and commit the result:
+
+```bash
+scripts/export.sh
+```
+
+---
+
+## Things to know 💡
+
+- **Plans**: on GitHub Free, rulesets are only available in public repositories.
+- **No bypass**: `bypass_actors` is empty, so the rules also apply to admins. Release tools that push directly to the default branch are blocked unless you add them to the bypass list.
+- **Moving tags**: tags such as `v1`, `latest`, or `nightly` cannot be moved. If a project needs them (common for GitHub Actions), exclude them in its tag ruleset, e.g., `refs/tags/v[0-9]`.
+- **Nested release branches**: `release/*` does not match `release/ios/1.0`. Use `refs/heads/release/**/*` to cover every level.
 
 ---
 
