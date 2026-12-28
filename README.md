@@ -30,7 +30,7 @@ You need admin access to the target repository. Apply each template you want in 
 gh api repos/min0625/rulesets/contents/tag-protection.json -H "Accept: application/vnd.github.raw+json" | gh api repos/OWNER/REPO/rulesets --input -
 ```
 
-Both ways create a new ruleset. To change it later, edit it in the GitHub UI.
+Both ways create a new ruleset. To change it later, edit it in the GitHub UI. If the repository already has a ruleset with the same name, the command fails with `Name must be unique` and changes nothing.
 
 ---
 
